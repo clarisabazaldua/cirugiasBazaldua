@@ -19,6 +19,7 @@
         { "path": "<PRODUCTS>/Cirugias Bazaldua.app", "id": "F9AF064A30D442EB0007553B", "type": "wrapper.application", "index": false },
       ],
     },
+    { "kind": "folder", "path": "New Folder", "target-membership": [ "Cirugias Bazaldua" ] },
   ],
   "targets": [
     {

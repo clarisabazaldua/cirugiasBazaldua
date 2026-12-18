@@ -7,26 +7,29 @@
 
 import SwiftUI
 
+let mainPageMenu = ["Registra Nueva Cirugia", "Consulta Tabla", "Resumen", "Pagos Pendientes"]
+
 struct MainPageView: View {
+    @State var currentDate: Date = Date()
+    let dateFormatter = DateFormatter()
     var body: some View {
-        VStack{
-            Text("Hola, Dr. Manuel Bazaldua").font(.title).padding(30).bold()
-            Form {
-                Section{
-                    NavigationLink(destination: Color.red){
-                        Text("Registrar Nueva Cirugia")
-                    }
-                    NavigationLink(destination: Color.red){
-                        Text("Registrar Nueva Cirugia")
-                    }
-                    NavigationLink(destination: Color.red){
-                        Text("Registrar Nueva Cirugia")
-                    }
-                    NavigationLink(destination: Color.red){
-                        Text("Registrar Nueva Cirugia")
-                    }
-                    NavigationLink(destination: Color.red){
-                        Text("Registrar Nueva Cirugia")
+        NavigationStack{
+            VStack{
+                HStack{
+                    Text("Hola, Dr. Manuel Bazaldua").font(.title2).bold()
+                    Spacer()
+                    Image(systemName: "bell")
+                }.frame(maxWidth: .infinity).padding()
+                HStack{
+                    Text("Hoy es: \(currentDate.formatted(date: .abbreviated, time:.omitted))").padding([.leading], 20)
+                    Spacer()
+                }
+                
+                List{
+                    ForEach(mainPageMenu,id: \.self){ option in
+                        NavigationLink(destination:NewSurgeryView()){
+                            Text(option)
+                        }
                     }
                 }
             }
