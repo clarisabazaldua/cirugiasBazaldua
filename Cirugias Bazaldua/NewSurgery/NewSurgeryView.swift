@@ -82,7 +82,7 @@ struct NewSurgeryView: View {
                 }
             
                 Button("Guardar Cirugia"){
-                    //Button to Save Cirgury
+                    //Button to Save Surgery
                 }.buttonStyle(.borderedProminent).padding(20)
             }
         }

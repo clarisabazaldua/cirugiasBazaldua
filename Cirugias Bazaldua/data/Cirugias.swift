@@ -1,6 +1,6 @@
 import Foundation
 
-struct Surgery {
+struct Surgery: Identifiable {
     //General
     let id = UUID()
     let patient: String

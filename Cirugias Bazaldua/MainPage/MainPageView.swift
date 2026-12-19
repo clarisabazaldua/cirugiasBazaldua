@@ -7,7 +7,8 @@
 
 import SwiftUI
 
-let mainPageMenu = ["Registra Nueva Cirugia", "Consulta Tabla", "Resumen", "Pagos Pendientes"]
+let mainPageMenu:[String:AnyView] = ["Registra Nueva Cirugia": AnyView(NewSurgeryView()), "Consulta Tabla": AnyView(SurgeriesView()), "Resumen": AnyView(SummaryMainPageView()), "Pagos Pendientes": AnyView(Color.blue)]
+
 
 struct MainPageView: View {
     @State var currentDate: Date = Date()
@@ -26,9 +27,9 @@ struct MainPageView: View {
                 }
                 
                 List{
-                    ForEach(mainPageMenu,id: \.self){ option in
-                        NavigationLink(destination:NewSurgeryView()){
-                            Text(option)
+                    ForEach(Array(mainPageMenu.keys),id: \.self){ key in
+                        NavigationLink(destination:mainPageMenu[key]){
+                            Text(key)
                         }
                     }
                 }
